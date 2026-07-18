@@ -1,0 +1,34 @@
+name: Remote Data Fetcher
+on:
+  workflow_dispatch:
+
+jobs:
+  download_data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Install Data Libraries
+        run: pip install yfinance pandas
+
+      - name: Run Downloader in the Cloud
+        run: |
+          python -c "
+          import yfinance as yf
+          data = yf.download('^GSPC', start='1996-01-01', end='2026-01-01')
+          data.to_csv('sp500_30_years.csv')
+          "
+
+      - name: Upload Dataset directly to GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          files: sp500_30_years.csv
+          tag_name: v1.0.0-data
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

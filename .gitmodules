@@ -1,0 +1,3 @@
+[submodule "tools/newsfeed"]
+	path = tools/newsfeed
+	url = https://github.com/Cyclododecene/newsfeed.git

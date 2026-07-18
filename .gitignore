@@ -1,0 +1,38 @@
+# ==========================================
+# Large Datasets & Storage (CRITICAL)
+# ==========================================
+# Ignore all CSV, Excel, Parquet, and JSON data files
+*.csv
+*.xlsx
+*.parquet
+*.json
+*.pickle
+*.pkl
+
+# Ignore dedicated data folders where your scrapers dump files
+data/
+datasets/
+downloads/
+storage/
+.news_cache/
+
+# ==========================================
+# Python Virtual Environments
+# ==========================================
+# Keeps your local package installations out of GitHub
+venv/
+.venv/
+env/
+ENV/
+pyvenv.cfg
+
+# ==========================================
+# Operating System & IDE Garbage
+# ==========================================
+.DS_Store
+Thumbs.db
+.ipynb_checkpoints/
+.vscode/
+.idea/
+__pycache__/
+*.pyc

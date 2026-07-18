@@ -2,6 +2,9 @@ name: Remote Data Fetcher
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   download_data:
     runs-on: ubuntu-latest
